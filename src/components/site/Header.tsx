@@ -19,6 +19,7 @@ const stoneLinks = [
   { slug: "kandla-grey", label: "Kandla Grey" },
   { slug: "autumn-brown", label: "Autumn Brown" },
   { slug: "mandana-red", label: "Mandana Red" },
+  { slug: "buff", label: "Buff" },
 ] as const;
 
 const formatLinks = [

@@ -18,6 +18,8 @@ const pexels = (id: number) =>
 export const heroVideoSrc: string | null = "/media/sandstone-patio-loop.mp4"; // TODO: Replace with real Samyak yard / patio footage
 
 export const images = {
+  buffDry: { src: "", alt: "Buff sandstone dry surface — owner photo awaited" },
+  buffWet: { src: "", alt: "Buff sandstone wet surface — owner photo awaited" },
   heroPatio: {
     src: "/media/sandstone-patio-wide.jpg", // TODO: Replace with real Samyak Kota–Dabi daylight photo
     alt: "Garden patio laid with grey Indian sandstone paving slabs",
@@ -88,3 +90,11 @@ export type ImageKey = keyof typeof images;
 
 export const IMAGE_DISCLAIMER =
   "Representative natural stone imagery. Real lot photos & video shared prior to packing.";
+
+/** Add owner-supplied photo slots here (up to five per stone). Never reuse another stone's photos. */
+export const productGalleryKeys = {
+  "kandla-grey": ["kandlaGreyDry", "kandlaGreyWet"],
+  "autumn-brown": ["autumnBrownDry", "autumnBrownWet"],
+  "mandana-red": ["mandanaRedDry", "mandanaRedWet"],
+  buff: ["buffDry", "buffWet"],
+} satisfies Record<string, ImageKey[]>;

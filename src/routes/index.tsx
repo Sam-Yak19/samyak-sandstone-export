@@ -1,8 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { CtaBanner, DraftBadge, SectionHeading } from "@/components/site/blocks";
+import { StoneImage } from "@/components/site/StoneImage";
 import { Reveal } from "@/components/site/Reveal";
 import { btnOnDark, btnPrimary, textLink } from "@/components/site/styles";
 import { DRAFT_DOCUMENT_LABEL, DRAFT_TESTIMONIAL_LABEL } from "@/config/company";
@@ -14,9 +20,20 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Indian Sandstone Manufacturer Rajasthan | Samyak Sales Corporation" },
-      { name: "description", content: "Direct manufacturer and exporter of Kandla Grey, Autumn Brown and Mandana Red sandstone: 22mm calibrated patio packs, pool coping and cobbles for UK, EU and USA importers." },
-      { property: "og:title", content: "Indian Sandstone Manufacturer Rajasthan | Samyak Sales Corporation" },
-      { property: "og:description", content: "Direct manufacturer and exporter of Kandla Grey, Autumn Brown and Mandana Red sandstone: 22mm calibrated patio packs, pool coping and cobbles for UK, EU and USA importers." },
+      {
+        name: "description",
+        content:
+          "Direct manufacturer and exporter of Kandla Grey, Autumn Brown, Mandana Red and Buff sandstone: 22mm calibrated patio packs, pool coping and cobbles for UK, EU and USA importers.",
+      },
+      {
+        property: "og:title",
+        content: "Indian Sandstone Manufacturer Rajasthan | Samyak Sales Corporation",
+      },
+      {
+        property: "og:description",
+        content:
+          "Direct manufacturer and exporter of Kandla Grey, Autumn Brown, Mandana Red and Buff sandstone: 22mm calibrated patio packs, pool coping and cobbles for UK, EU and USA importers.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -31,12 +48,29 @@ const trust = [
   "Adults-Only Ethical Yard",
 ];
 const pillars = [
-  ["Quarry-Face Selection", "Blocks chosen directly in the Parana & Bijolia belts, not through brokers."],
-  ["In-House + Dedicated Finishing Units", "15 natural-split artisans plus partner machine units under our QC supervision."],
-  ["5-Step Strict Export QC", "Shade, thickness, diagonal and crack checks before your photo/video approval."],
-  ["ISPM-15 Packing & On-Time Mundra Dispatch", "Heat-treated crates, on-edge packing and planned port dispatch."],
+  [
+    "Quarry-Face Selection",
+    "Blocks chosen directly in the Parana & Bijolia belts, not through brokers.",
+  ],
+  [
+    "In-House + Dedicated Finishing Units",
+    "15 natural-split artisans plus partner machine units under our QC supervision.",
+  ],
+  [
+    "5-Step Strict Export QC",
+    "Shade, thickness, diagonal and crack checks before your photo/video approval.",
+  ],
+  [
+    "ISPM-15 Packing & On-Time Mundra Dispatch",
+    "Heat-treated crates, on-edge packing and planned port dispatch.",
+  ],
 ] as const;
-const compliance = ["GST & Current Account Ready", "IEC Ready Slot", "CAPEXIL RCMC Slot", "ISPM-15 HT Partner Certified"];
+const compliance = [
+  "GST & Current Account Ready",
+  "IEC Ready Slot",
+  "CAPEXIL RCMC Slot",
+  "ISPM-15 HT Partner Certified",
+];
 
 function Index() {
   return (
@@ -71,8 +105,9 @@ function Index() {
             Direct Manufacturer &amp; Exporter of Indian Natural Sandstone
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed md:text-lg">
-            Dense, frost-resistant Kandla Grey, Autumn Brown &amp; Mandana Red paving slabs, patio packs, pool coping
-            &amp; cobbles from Rajasthan's Kota–Dabi belt to UK, EU &amp; USA importers.
+            Kandla Grey, Autumn Brown &amp; Mandana Red paving, coping and cobbles, plus Buff
+            sandstone patio packs and single-size pavers from Rajasthan's Kota–Dabi belt to UK, EU
+            &amp; USA importers.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link to="/contact" className={btnPrimary}>
@@ -88,7 +123,10 @@ function Index() {
       <section className="border-b border-border bg-stone">
         <ul className="container-site grid grid-cols-2 lg:grid-cols-4">
           {trust.map((t) => (
-            <li key={t} className="border-border px-2 py-7 text-center font-display text-sm font-semibold lg:border-l lg:first:border-l-0">
+            <li
+              key={t}
+              className="border-border px-2 py-7 text-center font-display text-sm font-semibold lg:border-l lg:first:border-l-0"
+            >
               {t}
             </li>
           ))}
@@ -96,12 +134,19 @@ function Index() {
       </section>
 
       <section className="container-site py-20">
-        <SectionHeading eyebrow="Core Varieties" title="Three sandstones, quarried and finished in one belt" />
-        <div className="mt-10 grid gap-8 md:grid-cols-3">
+        <SectionHeading
+          eyebrow="Core Varieties"
+          title="Four sandstone colours, selected for your market"
+        />
+        <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {stones.map((s) => (
             <Reveal key={s.slug}>
-              <Link to="/products/$slug" params={{ slug: s.slug }} className="group block border border-border bg-card">
-                <img src={images[s.dryImage].src} alt={images[s.dryImage].alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              <Link
+                to="/products/$slug"
+                params={{ slug: s.slug }}
+                className="group block border border-border bg-card"
+              >
+                <StoneImage imageKey={s.dryImage} />
                 <div className="p-6">
                   <h3 className="text-xl">
                     {s.name} {s.flag ? <span className="eyebrow ml-2">{s.flag}</span> : null}
@@ -132,8 +177,18 @@ function Index() {
             {formats
               .filter((f) => f.id !== "single-size-pavers")
               .map((f) => (
-                <Link key={f.id} to="/products" search={{ format: f.id }} className="block border border-border bg-card">
-                  <img src={images[f.image].src} alt={images[f.image].alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                <Link
+                  key={f.id}
+                  to="/products"
+                  search={{ format: f.id }}
+                  className="block border border-border bg-card"
+                >
+                  <img
+                    src={images[f.image].src}
+                    alt={images[f.image].alt}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
                   <div className="p-6">
                     <p className="eyebrow">{f.market}</p>
                     <h3 className="mt-2 text-lg">{f.name}</h3>
@@ -146,7 +201,10 @@ function Index() {
       </section>
 
       <section className="container-site py-20">
-        <SectionHeading eyebrow="Why Partner With Samyak" title="One accountable manufacturer from quarry face to port" />
+        <SectionHeading
+          eyebrow="Why Partner With Samyak"
+          title="One accountable manufacturer from quarry face to port"
+        />
         <div className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map(([title, text], i) => (
             <div key={title} className="bg-card p-6">
@@ -165,7 +223,13 @@ function Index() {
             <table className="w-full min-w-[46rem] text-left text-sm">
               <thead>
                 <tr className="border-y border-border font-display text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground">
-                  {["Market", "Popular Colours", "Key Sizes / Units", "Top Applications", "Common Destination Ports"].map((h) => (
+                  {[
+                    "Market",
+                    "Popular Colours",
+                    "Key Sizes / Units",
+                    "Top Applications",
+                    "Common Destination Ports",
+                  ].map((h) => (
                     <th key={h} scope="col" className="py-3 pr-4 font-semibold">
                       {h}
                     </th>
@@ -194,7 +258,10 @@ function Index() {
       </section>
 
       <section className="container-site py-20">
-        <SectionHeading eyebrow="Certificates & Compliance" title="Documents importers ask for, in one place" />
+        <SectionHeading
+          eyebrow="Certificates & Compliance"
+          title="Documents importers ask for, in one place"
+        />
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {compliance.map((c) => (
             <li key={c} className="border border-border p-5">
@@ -212,7 +279,8 @@ function Index() {
         <div className="container-site">
           <p className="eyebrow">Ethical Operations & Community Commitment</p>
           <h2 className="mt-3 max-w-3xl text-2xl md:text-3xl">
-            Adults-only yard, fair wages, safe dust-controlled practices, and slab offcuts upcycled into cobbles.
+            Adults-only yard, fair wages, safe dust-controlled practices, and slab offcuts upcycled
+            into cobbles.
           </h2>
         </div>
       </section>
@@ -240,8 +308,12 @@ function Index() {
           <Accordion type="single" collapsible className="mt-8">
             {faqs.map((f) => (
               <AccordionItem key={f.q} value={f.q}>
-                <AccordionTrigger className="font-display text-base font-semibold">{f.q}</AccordionTrigger>
-                <AccordionContent className="leading-relaxed text-muted-foreground">{f.a}</AccordionContent>
+                <AccordionTrigger className="font-display text-base font-semibold">
+                  {f.q}
+                </AccordionTrigger>
+                <AccordionContent className="leading-relaxed text-muted-foreground">
+                  {f.a}
+                </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>

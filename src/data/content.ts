@@ -34,7 +34,7 @@ export const faqs: { q: string; a: string }[] = [
 export const marketTable = [
   {
     market: "UK & Ireland",
-    colours: "Kandla Grey, Autumn Brown",
+    colours: "Kandla Grey, Autumn Brown, Buff",
     sizes: "4-size patio packs 900×600 / 600×600 / 600×290 / 290×290 mm, 22mm calibrated; sawn 600×295 mm",
     applications: "Garden patios, paths, driveway setts",
     ports: "Felixstowe, Southampton",

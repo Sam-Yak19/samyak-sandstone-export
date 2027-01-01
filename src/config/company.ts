@@ -18,8 +18,8 @@ export const company = {
   phoneDisplay: "+91-6377425971",
   phoneHref: "tel:+916377425971",
   whatsappNumber: "916377425971",
-  email: "exports@samyaksales.com", // placeholder until live
-  domain: "www.samyaksales.com", // placeholder until registered
+  email: "exports@samyaksale.com",
+  domain: "samyaksale.com",
   instagramHandle: "@samyaksales", // placeholder
   instagramUrl: "https://www.instagram.com/samyaksales",
   linkedinLabel: "linkedin.com/company/samyaksales", // placeholder

@@ -1,6 +1,6 @@
 import type { ImageKey } from "./images";
 
-export type StoneSlug = "kandla-grey" | "autumn-brown" | "mandana-red";
+export type StoneSlug = "kandla-grey" | "autumn-brown" | "mandana-red" | "buff";
 export type FormatId = "patio-packs" | "single-size-pavers" | "coping-steps" | "cobbles-setts";
 
 export type Stone = {
@@ -14,6 +14,7 @@ export type Stone = {
   applications: string[];
   dryImage: ImageKey;
   wetImage: ImageKey;
+  formats?: FormatId[];
   seoTitle: string;
   seoDescription: string;
 };
@@ -37,7 +38,8 @@ export const stones: Stone[] = [
       "Kandla Grey is a dense, fine-grained quartzitic sandstone from the Kota–Dabi belt. Its light silver-grey face reads cool and contemporary when dry and deepens to a blue-grey when wet.",
       "We select blocks at the quarry face for consistent bed thickness and tone, then split, calibrate and finish them for patio packs, single-size paving, pool coping, steps and setts.",
     ],
-    colourNotes: "Light to mid grey, occasional soft buff or darker veining. Deeper blue-grey when wet.",
+    colourNotes:
+      "Light to mid grey, occasional soft buff or darker veining. Deeper blue-grey when wet.",
     finishes: ["Natural Riven", "Sawn & Honed (Matte)", "Shot-Blasted", "Sandblasted", "Tumbled"],
     applications: [
       "Garden patios & terraces",
@@ -98,6 +100,28 @@ export const stones: Stone[] = [
     seoDescription:
       "Mandana Red sandstone from a direct Indian manufacturer: riven and sawn pavers, pool coping, steps and setts for UK, EU and USA importers. MOQ 1 × 20ft container.",
   },
+  {
+    slug: "buff",
+    name: "Buff",
+    tagline: "Warm buff sandstone for UK garden patios and single-size paving.",
+    description: [
+      "Buff sandstone brings warm cream, sandy beige and soft golden tones to garden paving.",
+      "Available from Samyak as four-size patio packs and single-size pavers. Request photos of your actual lot to confirm the colour blend and finish before ordering.",
+    ],
+    colourNotes: "Warm buff, cream and sandy beige; natural shade variation between slabs.",
+    finishes: ["Natural Riven", "Sawn & Honed (Matte)"],
+    applications: [
+      "Garden patios & terraces",
+      "Paths & stepping stones",
+      "Single-size garden paving",
+    ],
+    dryImage: "buffDry",
+    wetImage: "buffWet",
+    formats: ["patio-packs", "single-size-pavers"],
+    seoTitle: "Buff Sandstone Patio Packs & Pavers UK | Samyak Sales Corporation",
+    seoDescription:
+      "Buff sandstone patio packs and single-size pavers from Samyak Sales Corporation, Rajasthan. Request actual lot photos and a dated FOB/CIF export quotation.",
+  },
 ];
 
 export function getStone(slug: string): Stone | undefined {
@@ -127,15 +151,15 @@ export const formats: Format[] = [
     name: "Single-Size Pavers",
     market: "UK, EU & USA",
     summary: "Riven or sawn single sizes and planks in metric or inch formats.",
-    keySizes: "900×600, 600×600, 800×800 mm · 12\"×24\", 24\"×24\", 24\"×36\"",
+    keySizes: '900×600, 600×600, 800×800 mm · 12"×24", 24"×24", 24"×36"',
     image: "thicknessCheck",
   },
   {
     id: "coping-steps",
     name: "Pool Coping & Steps",
     market: "USA & EU",
-    summary: "2\" / 50mm bullnose or rock-faced coping, steps and treads.",
-    keySizes: "12\"×24\", 12\"×36\", 48\"×16\"",
+    summary: '2" / 50mm bullnose or rock-faced coping, steps and treads.',
+    keySizes: '12"×24", 12"×36", 48"×16"',
     image: "poolCoping",
   },
   {
@@ -171,8 +195,8 @@ export const sharedSpecRows: { label: string; values: string[] }[] = [
   {
     label: "USA Sizes (inches)",
     values: [
-      "Pavers: 12\"×12\", 12\"×24\", 18\"×18\", 24\"×24\", 24\"×36\" in 1\" / 1.25\"",
-      "Coping & Steps: 12\"×24\", 12\"×36\", 48\"×16\" in 2\" / 50mm Bullnose or Rock-Faced",
+      'Pavers: 12"×12", 12"×24", 18"×18", 24"×24", 24"×36" in 1" / 1.25"',
+      'Coping & Steps: 12"×24", 12"×36", 48"×16" in 2" / 50mm Bullnose or Rock-Faced',
     ],
   },
 ];
@@ -195,5 +219,13 @@ export const patioPack = {
 export const cobbleSpecs = [
   { size: "100×100 & 200×100 mm", thickness: "25–35mm", use: "Walkways & garden paths" },
   { size: "100×100 & 200×100 mm", thickness: "40–60mm", use: "Driveways" },
-  { size: "135×135, 150×150, 200×150 mm", thickness: "50mm", use: "Driveways, borders & feature bands" },
+  {
+    size: "135×135, 150×150, 200×150 mm",
+    thickness: "50mm",
+    use: "Driveways, borders & feature bands",
+  },
 ];
+
+export function supportsFormat(stone: Stone, format: string): boolean {
+  return (stone.formats ?? formats.map((f) => f.id)).some((id) => id === format);
+}
